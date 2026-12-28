@@ -16,16 +16,10 @@ const withPWA = require('next-pwa')({
 
   // Aggressive cache strategy so deploys roll out within one page load
   runtimeCaching: [
-    // 1. HTML / page navigations: always try network first so users see new builds
-    //    immediately; fall back to cache only when offline.
+    // 1. Never serve cached authenticated HTML after logout or account changes.
     {
       urlPattern: ({ request }) => request.mode === 'navigate',
-      handler: 'NetworkFirst',
-      options: {
-        cacheName: 'arteve-pages',
-        networkTimeoutSeconds: 5,
-        expiration: { maxEntries: 50, maxAgeSeconds: 24 * 60 * 60 },
-      },
+      handler: 'NetworkOnly',
     },
     // 2. Next.js immutable static chunks (hashed names → safe to cache long).
     {

@@ -56,6 +56,13 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
 
+  // Direct entry from the public launch page.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('mode') === 'signup') {
+      setMode('signup');
+    }
+  }, []);
+
   // Already signed in with the right role? Skip the form entirely.
   useEffect(() => {
     let cancelled = false;
