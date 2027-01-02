@@ -23,33 +23,34 @@ function isHeaderlessRoute(pathname: string): boolean {
 
 export default function ClientShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? '';
-  const isAuthPage = pathname === '/login' || pathname === '/reset-password';
+  const isPublicPage = ['/welcome', '/login', '/reset-password', '/terms', '/privacy', '/auth'].includes(pathname)
+    || pathname.startsWith('/auth/');
   const isChatPage =
     pathname.endsWith('/chat') || (pathname.includes('/chat/') && pathname !== '/chat');
   const headerless = isHeaderlessRoute(pathname);
 
   // Mobile top padding only when TopNav is shown
-  const topPad = !isAuthPage && !headerless ? 'pt-14 md:pt-0' : '';
-  const bottomPad = !isAuthPage && !isChatPage ? 'pb-24 md:pb-8' : '';
+  const topPad = !isPublicPage && !headerless ? 'pt-14 md:pt-0' : '';
+  const bottomPad = !isPublicPage && !isChatPage ? 'pb-24 md:pb-8' : '';
 
   return (
     <AnalyticsProvider>
     <div className="min-h-screen w-full flex bg-surface-muted">
       {/* Enforce single-role accounts (musician app) */}
-      <RoleGuard />
+      {!isPublicPage && <RoleGuard />}
 
       {/* SideNav — desktop */}
-      {!isAuthPage && <SideNav />}
+      {!isPublicPage && <SideNav />}
 
-      <div className={`flex-1 min-w-0 w-full ${!isAuthPage ? 'md:ml-64' : ''}`}>
+      <div className={`flex-1 min-w-0 w-full ${!isPublicPage ? 'md:ml-64' : ''}`}>
         {/* TopNav — mobile only */}
-        {!isAuthPage && <TopNav />}
+        {!isPublicPage && <TopNav />}
 
         <div className={`${topPad} ${bottomPad}`}>{children}</div>
       </div>
 
       {/* BottomNav — mobile only */}
-      {!isAuthPage && <BottomNav />}
+      {!isPublicPage && <BottomNav />}
 
       {/* Global toast surface */}
       <ToastViewport />

@@ -16,28 +16,29 @@ function isHeaderlessRoute(pathname: string): boolean {
 
 export default function ClientShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? '';
-  const isAuthPage = pathname === '/login' || pathname === '/reset-password';
+  const isPublicPage = ['/welcome', '/login', '/reset-password', '/terms', '/privacy', '/auth'].includes(pathname)
+    || pathname.startsWith('/auth/');
   const isChatPage = pathname.endsWith('/chat') && pathname !== '/chat';
   const headerless = isHeaderlessRoute(pathname);
 
-  const topPad = !isAuthPage && !headerless ? 'pt-14 md:pt-0' : '';
-  const bottomPad = !isAuthPage && !isChatPage ? 'pb-24 md:pb-8' : '';
+  const topPad = !isPublicPage && !headerless ? 'pt-14 md:pt-0' : '';
+  const bottomPad = !isPublicPage && !isChatPage ? 'pb-24 md:pb-8' : '';
 
   return (
     <AnalyticsProvider>
     <div className="min-h-screen w-full flex bg-surface-muted">
       {/* Enforce single-role accounts (organizer app) */}
-      <RoleGuard />
+      {!isPublicPage && <RoleGuard />}
 
-      {!isAuthPage && <SideNav />}
+      {!isPublicPage && <SideNav />}
 
-      <div className={`flex-1 min-w-0 w-full ${!isAuthPage ? 'md:ml-64' : ''}`}>
-        {!isAuthPage && <TopNav />}
+      <div className={`flex-1 min-w-0 w-full ${!isPublicPage ? 'md:ml-64' : ''}`}>
+        {!isPublicPage && <TopNav />}
 
         <div className={`${topPad} ${bottomPad}`}>{children}</div>
       </div>
 
-      {!isAuthPage && <BottomNav />}
+      {!isPublicPage && <BottomNav />}
 
       <ToastViewport />
     </div>

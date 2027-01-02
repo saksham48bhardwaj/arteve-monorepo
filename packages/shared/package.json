@@ -21,6 +21,7 @@
     "./legal/LegalPage": "./legal/LegalPage.tsx",
     "./auth/errors": "./auth/errors.ts",
     "./analytics/posthog": "./analytics/posthog.ts",
-    "./analytics/provider": "./analytics/provider.tsx"
+    "./analytics/provider": "./analytics/provider.tsx",
+    "./marketing/WelcomePage": "./marketing/WelcomePage.tsx"
   }
 }
